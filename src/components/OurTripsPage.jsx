@@ -165,9 +165,8 @@ const SuccessToast = ({ isVisible, onClose }) => {
   );
 };
 
-const OurTripsPage = () => {
+const OurTripsPage = ({ isFormOpen, setIsFormOpen }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [isFormOpen, setIsFormOpen] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -461,67 +460,7 @@ const OurTripsPage = () => {
         </div>
       </section>
 
-      {/* Why Choose Our Trips */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <SectionTitle 
-            title="Why Choose Our Trips?"
-            subtitle="Experience the difference of expertly crafted journeys"
-          />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                <MapPin className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Local Expertise</h3>
-              <p className="text-gray-600">Over 40 years of experience crafting authentic Indian experiences</p>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                <Users className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Small Groups</h3>
-              <p className="text-gray-600">Intimate group sizes ensure personalized attention and flexibility</p>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                <Star className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Luxury Standards</h3>
-              <p className="text-gray-600">Carefully selected accommodations and premium service standards</p>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                <Calendar className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Flexible Itineraries</h3>
-              <p className="text-gray-600">Customizable trips tailored to your interests and preferences</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Call to Action */}
-      <section className="py-20 bg-blue-600 text-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-serif font-semibold mb-6">
-            Ready to Begin Your Journey?
-          </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Let our travel experts create a bespoke itinerary just for you. Every detail carefully planned, every moment extraordinary.
-          </p>
-          <button 
-            onClick={openForm}
-            className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors"
-          >
-            Request Custom Itinerary
-          </button>
-        </div>
-      </section>
     </div>
   );
 };
