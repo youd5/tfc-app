@@ -9,7 +9,7 @@ const destinations = [
 ];
 
 // Custom Itinerary Form Component
-const CustomItineraryForm = ({ isOpen, onClose, formData, onInputChange, onSubmit }) => {
+const CustomItineraryForm = ({ isOpen, onClose, formData, onInputChange, onSubmit, isSubmitting }) => {
   if (!isOpen) return null;
 
   return (
@@ -122,9 +122,14 @@ const CustomItineraryForm = ({ isOpen, onClose, formData, onInputChange, onSubmi
             </button>
             <button
               type="submit"
-              className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+              disabled={isSubmitting}
+              className={`flex-1 px-6 py-3 rounded-lg font-semibold transition-colors ${
+                isSubmitting 
+                  ? 'bg-gray-400 text-gray-200 cursor-not-allowed' 
+                  : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
             >
-              Submit Request
+              {isSubmitting ? 'Submitting...' : 'Submit Request'}
             </button>
           </div>
         </form>
