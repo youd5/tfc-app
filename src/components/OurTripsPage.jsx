@@ -1,66 +1,31 @@
-import React, { useState } from 'react';
-import { ChevronRight, MapPin, Calendar, Users, Star, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ChevronRight, MapPin, Calendar, Users, Star, X, CheckCircle } from 'lucide-react';
 
-const OurTripsPage = () => {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    destination: '',
-    people: '',
-    budget: ''
-  });
+// Top 20 tourist destinations in India
+const destinations = [
+  'Delhi', 'Mumbai', 'Agra', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer',
+  'Varanasi', 'Rishikesh', 'Haridwar', 'Goa', 'Kochi', 'Munnar', 'Alleppey',
+  'Kashmir', 'Leh-Ladakh', 'Manali', 'Shimla', 'Darjeeling', 'Kolkata'
+];
 
-  // Top 20 tourist destinations in India
-  const destinations = [
-    'Delhi', 'Mumbai', 'Agra', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer',
-    'Varanasi', 'Rishikesh', 'Haridwar', 'Goa', 'Kochi', 'Munnar', 'Alleppey',
-    'Kashmir', 'Leh-Ladakh', 'Manali', 'Shimla', 'Darjeeling', 'Kolkata'
-  ];
+// Custom Itinerary Form Component
+const CustomItineraryForm = ({ isOpen, onClose, formData, onInputChange, onSubmit }) => {
+  if (!isOpen) return null;
 
-  // Form handling functions
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Here you would typically send the data to your backend
-    console.log('Form submitted:', formData);
-    alert('Thank you for your request! We will contact you within 24 hours.');
-    setIsFormOpen(false);
-    setFormData({
-      name: '',
-      phone: '',
-      destination: '',
-      people: '',
-      budget: ''
-    });
-  };
-
-  const openForm = () => setIsFormOpen(true);
-  const closeForm = () => setIsFormOpen(false);
-
-  // Custom Itinerary Form Component
-  const CustomItineraryForm = () => (
+  return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-2xl font-serif font-semibold text-gray-800">Request Custom Itinerary</h2>
           <button
-            onClick={closeForm}
+            onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors"
           >
             <X className="h-6 w-6" />
           </button>
         </div>
         
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={onSubmit} className="p-6 space-y-6">
           <div>
             <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
               Name *
@@ -70,7 +35,7 @@ const OurTripsPage = () => {
               id="name"
               name="name"
               value={formData.name}
-              onChange={handleInputChange}
+              onChange={onInputChange}
               required
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               placeholder="Enter your full name"
@@ -86,7 +51,7 @@ const OurTripsPage = () => {
               id="phone"
               name="phone"
               value={formData.phone}
-              onChange={handleInputChange}
+              onChange={onInputChange}
               required
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               placeholder="Enter your phone number"
@@ -101,7 +66,7 @@ const OurTripsPage = () => {
               id="destination"
               name="destination"
               value={formData.destination}
-              onChange={handleInputChange}
+              onChange={onInputChange}
               required
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
@@ -120,7 +85,7 @@ const OurTripsPage = () => {
               id="people"
               name="people"
               value={formData.people}
-              onChange={handleInputChange}
+              onChange={onInputChange}
               required
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
@@ -140,7 +105,7 @@ const OurTripsPage = () => {
               id="budget"
               name="budget"
               value={formData.budget}
-              onChange={handleInputChange}
+              onChange={onInputChange}
               required
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               placeholder="Enter your budget (e.g., ₹2,00,000)"
@@ -150,7 +115,7 @@ const OurTripsPage = () => {
           <div className="flex space-x-4 pt-4">
             <button
               type="button"
-              onClick={closeForm}
+              onClick={onClose}
               className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
             >
               Cancel
@@ -166,6 +131,84 @@ const OurTripsPage = () => {
       </div>
     </div>
   );
+};
+
+// Success Toast Notification Component
+const SuccessToast = ({ isVisible, onClose }) => {
+  useEffect(() => {
+    if (isVisible) {
+      const timer = setTimeout(() => {
+        onClose();
+      }, 5000); // Auto-hide after 5 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [isVisible, onClose]);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed top-4 right-4 z-50 animate-slide-in-right">
+      <div className="bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 max-w-md">
+        <CheckCircle className="h-6 w-6 flex-shrink-0" />
+        <div className="flex-1">
+          <h4 className="font-semibold">Request Submitted Successfully!</h4>
+          <p className="text-sm opacity-90">We will contact you within 24 hours.</p>
+        </div>
+        <button
+          onClick={onClose}
+          className="text-white hover:text-gray-200 transition-colors"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const OurTripsPage = () => {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    destination: '',
+    people: '',
+    budget: ''
+  });
+
+
+  // Form handling functions
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Here you would typically send the data to your backend
+    console.log('Form submitted:', formData);
+    
+    // Close form and show success toast
+    setIsFormOpen(false);
+    setShowToast(true);
+    
+    // Reset form data
+    setFormData({
+      name: '',
+      phone: '',
+      destination: '',
+      people: '',
+      budget: ''
+    });
+  };
+
+  const openForm = () => setIsFormOpen(true);
+  const closeForm = () => setIsFormOpen(false);
+  const closeToast = () => setShowToast(false);
 
   // Helper component for section titles
   const SectionTitle = ({ title, subtitle }) => (
@@ -352,7 +395,17 @@ const OurTripsPage = () => {
 
   return (
     <div className="pt-24 min-h-screen bg-gray-50">
-      {isFormOpen && <CustomItineraryForm />}
+      <CustomItineraryForm 
+        isOpen={isFormOpen}
+        onClose={closeForm}
+        formData={formData}
+        onInputChange={handleInputChange}
+        onSubmit={handleSubmit}
+      />
+      <SuccessToast 
+        isVisible={showToast}
+        onClose={closeToast}
+      />
       {/* Hero Section */}
       <section className="relative h-[60vh] flex items-center justify-center text-white">
         <img
