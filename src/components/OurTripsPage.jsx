@@ -1,8 +1,171 @@
 import React, { useState } from 'react';
-import { ChevronRight, MapPin, Calendar, Users, Star } from 'lucide-react';
+import { ChevronRight, MapPin, Calendar, Users, Star, X } from 'lucide-react';
 
 const OurTripsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    destination: '',
+    people: '',
+    budget: ''
+  });
+
+  // Top 20 tourist destinations in India
+  const destinations = [
+    'Delhi', 'Mumbai', 'Agra', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer',
+    'Varanasi', 'Rishikesh', 'Haridwar', 'Goa', 'Kochi', 'Munnar', 'Alleppey',
+    'Kashmir', 'Leh-Ladakh', 'Manali', 'Shimla', 'Darjeeling', 'Kolkata'
+  ];
+
+  // Form handling functions
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Here you would typically send the data to your backend
+    console.log('Form submitted:', formData);
+    alert('Thank you for your request! We will contact you within 24 hours.');
+    setIsFormOpen(false);
+    setFormData({
+      name: '',
+      phone: '',
+      destination: '',
+      people: '',
+      budget: ''
+    });
+  };
+
+  const openForm = () => setIsFormOpen(true);
+  const closeForm = () => setIsFormOpen(false);
+
+  // Custom Itinerary Form Component
+  const CustomItineraryForm = () => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="flex justify-between items-center p-6 border-b">
+          <h2 className="text-2xl font-serif font-semibold text-gray-800">Request Custom Itinerary</h2>
+          <button
+            onClick={closeForm}
+            className="text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            <X className="h-6 w-6" />
+          </button>
+        </div>
+        
+        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+          <div>
+            <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+              Name *
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
+              Phone Number *
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              value={formData.phone}
+              onChange={handleInputChange}
+              required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter your phone number"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="destination" className="block text-sm font-semibold text-gray-700 mb-2">
+              Destination *
+            </label>
+            <select
+              id="destination"
+              name="destination"
+              value={formData.destination}
+              onChange={handleInputChange}
+              required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="">Select a destination</option>
+              {destinations.map((dest) => (
+                <option key={dest} value={dest}>{dest}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="people" className="block text-sm font-semibold text-gray-700 mb-2">
+              Number of People *
+            </label>
+            <select
+              id="people"
+              name="people"
+              value={formData.people}
+              onChange={handleInputChange}
+              required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="">Select number of people</option>
+              {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => (
+                <option key={num} value={num}>{num} {num === 1 ? 'Person' : 'People'}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="budget" className="block text-sm font-semibold text-gray-700 mb-2">
+              Budget *
+            </label>
+            <input
+              type="text"
+              id="budget"
+              name="budget"
+              value={formData.budget}
+              onChange={handleInputChange}
+              required
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter your budget (e.g., ₹2,00,000)"
+            />
+          </div>
+
+          <div className="flex space-x-4 pt-4">
+            <button
+              type="button"
+              onClick={closeForm}
+              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+            >
+              Submit Request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 
   // Helper component for section titles
   const SectionTitle = ({ title, subtitle }) => (
@@ -92,7 +255,7 @@ const OurTripsPage = () => {
       description: 'Discover the serene backwaters and pristine beaches of God\'s Own Country.',
       duration: '10 Days',
       groupSize: '2-6 People',
-      price: '₹2,80,000',
+      price: '₹70,000',
       category: 'Nature',
       rating: '4.8',
       imageUrl: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&auto=format&fit=crop&q=80',
@@ -109,7 +272,7 @@ const OurTripsPage = () => {
       description: 'Classic India tour combined with thrilling wildlife safaris in national parks.',
       duration: '12 Days',
       groupSize: '2-10 People',
-      price: '₹3,20,000',
+      price: '₹20,000',
       category: 'Wildlife',
       rating: '4.7',
       imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=80',
@@ -126,7 +289,7 @@ const OurTripsPage = () => {
       description: 'Immerse yourself in India\'s spiritual heritage along the sacred Ganges River.',
       duration: '8 Days',
       groupSize: '2-8 People',
-      price: '₹2,20,000',
+      price: '₹30,000',
       category: 'Spiritual',
       rating: '4.9',
       imageUrl: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&auto=format&fit=crop&q=80',
@@ -143,7 +306,7 @@ const OurTripsPage = () => {
       description: 'High-altitude adventure through the stunning landscapes of the Indian Himalayas.',
       duration: '16 Days',
       groupSize: '4-12 People',
-      price: '₹3,80,000',
+      price: '₹50,000',
       category: 'Adventure',
       rating: '4.8',
       imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&auto=format&fit=crop&q=80',
@@ -160,7 +323,7 @@ const OurTripsPage = () => {
       description: 'Romantic journeys to enchanting destinations perfect for couples.',
       duration: '12 Days',
       groupSize: '2 People',
-      price: '₹4,20,000',
+      price: '₹1,20,000',
       category: 'Romance',
       rating: '5.0',
       imageUrl: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&auto=format&fit=crop&q=80',
@@ -189,6 +352,7 @@ const OurTripsPage = () => {
 
   return (
     <div className="pt-24 min-h-screen bg-gray-50">
+      {isFormOpen && <CustomItineraryForm />}
       {/* Hero Section */}
       <section className="relative h-[60vh] flex items-center justify-center text-white">
         <img
@@ -297,7 +461,10 @@ const OurTripsPage = () => {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Let our travel experts create a bespoke itinerary just for you. Every detail carefully planned, every moment extraordinary.
           </p>
-          <button className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+          <button 
+            onClick={openForm}
+            className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors"
+          >
             Request Custom Itinerary
           </button>
         </div>
